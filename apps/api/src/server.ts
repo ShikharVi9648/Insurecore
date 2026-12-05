@@ -211,6 +211,21 @@ const openapi = {
     "/api/auth/login": {
       post: { summary: "Create a short-lived role session" },
     },
+    "/api/me": {
+      get: {
+        summary: "Get the current account",
+        security: [{ bearerAuth: [] }],
+      },
+    },
+    "/api/integrations/identity/verify": {
+      post: {
+        summary: "Check a synthetic identity fixture",
+        security: [{ bearerAuth: [] }],
+      },
+    },
+    "/api/webhooks/sandbox": {
+      post: { summary: "Receive a timestamped HMAC-signed sandbox event" },
+    },
     "/api/products": { get: { summary: "List active products" } },
     "/api/quotes": {
       post: {
@@ -231,6 +246,24 @@ const openapi = {
         security: [{ bearerAuth: [] }],
       },
     },
+    "/api/policies/{id}/renew": {
+      post: {
+        summary: "Renew an eligible expired policy",
+        security: [{ bearerAuth: [] }],
+      },
+    },
+    "/api/policies/{id}/endorsements": {
+      post: {
+        summary: "Request a policy change for review",
+        security: [{ bearerAuth: [] }],
+      },
+    },
+    "/api/endorsements/{id}/review": {
+      post: {
+        summary: "Approve or reject an endorsement",
+        security: [{ bearerAuth: [] }],
+      },
+    },
     "/api/claims": {
       get: { summary: "List claims", security: [{ bearerAuth: [] }] },
       post: { summary: "Submit a claim", security: [{ bearerAuth: [] }] },
@@ -238,6 +271,30 @@ const openapi = {
     "/api/claims/{id}/transition": {
       post: {
         summary: "Review, appeal or settle with state checks",
+        security: [{ bearerAuth: [] }],
+      },
+    },
+    "/api/claims/{id}/decisions": {
+      get: {
+        summary: "Read the claim decision trail",
+        security: [{ bearerAuth: [] }],
+      },
+    },
+    "/api/claims/{id}/documents": {
+      post: {
+        summary: "Upload private evidence for a claim",
+        security: [{ bearerAuth: [] }],
+      },
+    },
+    "/api/claims/{id}/documents/{documentId}": {
+      get: {
+        summary: "Download authorized claim evidence",
+        security: [{ bearerAuth: [] }],
+      },
+    },
+    "/api/admin/summary": {
+      get: {
+        summary: "Read the role-scoped operations summary",
         security: [{ bearerAuth: [] }],
       },
     },
