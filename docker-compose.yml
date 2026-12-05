@@ -1,0 +1,89 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-insurecore}
+      POSTGRES_USER: ${POSTGRES_USER:-insurecore}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_only_change_me}
+    ports: ["${DB_HOST_PORT:-5432}:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis-data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  analytics:
+    build: ./services/analytics
+    environment:
+      ENVIRONMENT: development
+    ports: ["${ANALYTICS_HOST_PORT:-8000}:8000"]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready')",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports: ["${API_HOST_PORT:-4000}:4000"]
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 4000
+      MIGRATIONS_PATH: /app/database/migrations
+      DATABASE_URL: postgres://${POSTGRES_USER:-insurecore}:${POSTGRES_PASSWORD:-local_only_change_me}@db:5432/${POSTGRES_DB:-insurecore}
+      JWT_SECRET: ${JWT_SECRET:-local_only_replace_with_at_least_32_random_bytes}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-local_only_replace_with_a_second_random_secret}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:${WEB_HOST_PORT:-3000}}
+      ANALYTICS_URL: http://analytics:8000
+      REDIS_URL: redis://redis:6379
+      DOCUMENT_ROOT: /var/lib/insurecore/documents
+      DEMO_MODE: ${DEMO_MODE:-true}
+    volumes: ["documents-data-v2:/var/lib/insurecore/documents"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      analytics: { condition: service_healthy }
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:4000/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+  web:
+    build:
+      context: ./apps/web
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+    ports: ["${WEB_HOST_PORT:-3000}:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+volumes:
+  postgres-data:
+  redis-data:
+  documents-data-v2:

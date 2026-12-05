@@ -1,0 +1,3 @@
+* @repository-maintainers
+database/migrations/ @database-reviewers
+services/analytics/ @domain-reviewers

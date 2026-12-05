@@ -28,8 +28,24 @@ The assessment numbers remain the submission order. Dependencies suggest impleme
 
 ## Progress
 
-| # | Assessment | Implementation | Tests | Docs/evidence |
-|---|---|---|---|---|
-| 01-15 | See roadmap in root README | Not started | Not started | Not started |
+Each assessment has its own implementation map and evidence checklist in [`docs/assessments/`](assessments/). The implementation, local automated checks, and Compose smoke evidence are recorded in `docs/evidence/local-verification.md`; screenshots/demo recording, live deployment evidence, and GitHub repository settings still need the learner's account and hosting environment.
+
+| #   | Assessment                                                             | Implementation                     | Tests                                                     | Docs/evidence                                                           |
+| --- | ---------------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 01  | [Frontend](assessments/01-insurance-frontend.md)                       | Implemented                        | Role capability tests passed                              | Browser dashboard verified; screenshots/demo recording pending          |
+| 02  | [Backend APIs](assessments/02-insurance-backend-apis.md)               | Implemented                        | API domain/integration tests and workflow smoke passed    | Swagger UI and Postman collection included                              |
+| 03  | [Database](assessments/03-insurance-database.md)                       | Implemented                        | Versioned migrations applied in Compose                   | ER diagram/evaluator evidence capture pending                           |
+| 04  | [Access security](assessments/04-insurance-access-security.md)         | Implemented                        | Role-based synthetic flow passed                          | Additional denial screenshots pending                                   |
+| 05  | [Premium engine](assessments/05-python-premium-engine.md)              | Implemented                        | Decimal/boundary tests passed                             | Calculation output documented in service docs                           |
+| 06  | [Claims analytics](assessments/06-fastapi-claims-analytics.md)         | Implemented                        | FastAPI analytics tests passed                            | Local synthetic summary verified                                        |
+| 07  | [Claims workflow](assessments/07-claims-workflow-engine.md)            | Implemented                        | State tests and end-to-end claim workflow passed          | Duplicate settlement replay verified                                    |
+| 08  | [Integrations](assessments/08-insurance-integrations.md)               | Implemented with mocks             | Adapter tests passed                                      | Identity, signed webhook, and private document upload/download verified |
+| 09  | [Docker stack](assessments/09-docker-insurance-stack.md)               | Implemented                        | Compose config and image builds passed                    | Local services reported healthy                                         |
+| 10  | [Git governance](assessments/10-git-change-governance.md)              | Templates included                 | GitHub settings require owner action                      | Branch protection evidence pending                                      |
+| 11  | [CI/CD](assessments/11-insurance-ci-cd.md)                             | Workflows included                 | Local checks pass; GitHub run awaits remote               | Staging/release evidence pending                                        |
+| 12  | [Claims and policy tests](assessments/12-claims-policy-testing.md)     | Test suites included               | Node and Python suites passed                             | Concurrent DB stress evidence pending                                   |
+| 13  | [API documentation](assessments/13-insurance-api-documentation.md)     | Swagger UI and collection included | API docs endpoint returned 200                            | Reviewer-specific contract feedback pending                             |
+| 14  | [Deployment](assessments/14-insurance-deployment.md)                   | Runbook included                   | Local deployment passed; hosted deployment needs provider | HTTPS/live evidence pending                                             |
+| 15  | [Incident simulation](assessments/15-insurance-incident-simulation.md) | Scenario runbook included          | Settlement replay and invalid-transition tests passed     | Full tabletop recording pending                                         |
 
 Update this table per assessment as work is delivered.

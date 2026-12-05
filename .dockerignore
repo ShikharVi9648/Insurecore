@@ -1,0 +1,13 @@
+.git
+.next
+node_modules
+**/node_modules
+**/dist
+**/__pycache__
+**/.venv
+**/.pytest_cache
+.env
+.local-documents
+coverage
+test-results
+playwright-report
