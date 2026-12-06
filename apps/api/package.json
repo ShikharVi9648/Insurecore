@@ -20,7 +20,7 @@
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.0.2",
     "pg": "^8.13.1",
-    "pino": "^9.6.0",
+    "pino": "^10.4.0",
     "pino-http": "^10.4.0",
     "redis": "^4.7.0",
     "swagger-ui-express": "^5.0.1",
